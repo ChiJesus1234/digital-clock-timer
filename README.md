@@ -25,6 +25,7 @@ The application was designed to provide users with a simple and intuitive way to
 ### Responsive Design
 - Works on desktop and mobile devices
 - Clean and user-friendly interface
+- This application uses tab navigation to switch between the live digital clock and countdown timer views.
 
 ---
 
