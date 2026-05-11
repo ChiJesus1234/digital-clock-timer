@@ -6,6 +6,7 @@ import alarmSound from "./alarm.mp3";
 function App() {
   // DIGITAL CLOCK
   const [time, setTime] = useState(new Date());
+  const [activeTab, setActiveTab] = useState("clock");
 
   // TIMER STATES
   const [minutes, setMinutes] = useState("");
@@ -81,10 +82,21 @@ function App() {
     ).padStart(2, "0")}`;
   };
 
-  return (
-    <div className="container">
+ return (
+  <div className="container">
 
-      {/* DIGITAL CLOCK */}
+    <div className="tabs">
+      <button onClick={() => setActiveTab("clock")}>
+        Clock
+      </button>
+
+      <button onClick={() => setActiveTab("timer")}>
+        Timer
+      </button>
+    </div>
+
+    {/* DIGITAL CLOCK */}
+    {activeTab === "clock" && (
       <div className="card">
         <h1>Digital Clock</h1>
 
@@ -92,20 +104,21 @@ function App() {
           {time.toLocaleTimeString()}
         </div>
       </div>
+    )}
 
-      {/* COUNTDOWN TIMER */}
+    {/* COUNTDOWN TIMER */}
+    {activeTab === "timer" && (
       <div className="card">
         <h1>Countdown Timer</h1>
 
         <input
-  type="number"
-  min="1"
-  placeholder="Enter minutes"
-  value={minutes}
-  onChange={(e) => setMinutes(e.target.value)}
-  className="input"
-  disabled={isRunning}
-/>
+          type="number"
+          min="1"
+          placeholder="Enter minutes"
+          value={minutes}
+          onChange={(e) => setMinutes(e.target.value)}
+          className="input"
+        />
 
         <div className="time">
           {formatTime()}
@@ -127,8 +140,10 @@ function App() {
 
         <p className="message">{message}</p>
       </div>
-    </div>
-  );
+    )}
+  </div>
+);
 }
 
 export default App;
+        
