@@ -42,4 +42,30 @@ The application was designed to provide users with a simple and intuitive way to
 1. Clone the repository
 
 ```bash
-git clone <repository-link>
+git clone <https://github.com/ChiJesus1234/digital-clock-timer>
+
+## Navigate into the Project folder
+cd digital-clock-timer
+
+## Install Dependencies
+npm install
+
+## Run the development server
+npm run dev
+
+## Project Structure
+src/
+├── App.jsx
+├── main.jsx
+├── style.css
+└── alarm.mp3
+
+Future Improvements
+Dark/Light mode toggle
+Multiple timers
+Custom alarm sounds
+Save preferred timer durations
+
+Author- Chinenye Orakwue.
+
+
